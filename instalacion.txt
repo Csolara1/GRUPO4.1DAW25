@@ -1,0 +1,58 @@
+Instalación y Despliegue del Proyecto 'alimentos42025'
+
+Entorno de Hosting: InfinityFree 
+Integrante: Pablo Herrera Domínguez
+Repositorio GitHub: https://github.com/Zauk99/GRUPO4.1DAW25
+
+
+1. Configuración de la Base de Datos (alimentosX2025)
+
+Acción Realizada: Creación de la BD y la tabla mediante el Panel de Control y phpMyAdmin.
+
+1.  Creación de la BD
+     Se accedió al cPanel -> 'MySQL Databases' de InfinityFree.
+     Se creó la BD alimentos42025 con el prefijo asignado por el hosting.
+     Nombre final de la BD if0_40344220_alimentos42025.
+     Se creó/asignó un usuario con todos los privilegios a esta base de datos.
+
+2.  Creación de la Tabla 'alimentos':
+     Se accedió a phpMyAdmin, se seleccionó la BD, y se ejecutó la siguiente sentencia SQL:
+
+CREATE TABLE `alimentos` (
+`id` int(11) NOT NULL AUTO_INCREMENT,
+`nombre` varchar(255) NOT NULL,
+`energia` decimal(10,0) NOT NULL,
+`proteina` decimal(10,0) NOT NULL,
+`hidratocarbono` decimal(10,0) NOT NULL,
+`fibra` decimal(10,0) NOT NULL,
+`grasatotal` decimal(10,0) NOT NULL,
+PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+2. Despliegue del Proyecto
+
+Acción Realizada (Despliegue Físico): Debido a la limitación de la plataforma InfinityFree (sin SSH), el despliegue de los archivos se realizó mediante FTP (FileZilla).
+
+Se conectó al servidor FTP con las credenciales de la cuenta.
+
+Se navegó a la carpeta raíz del servidor (htdocs).
+
+Se creó la carpeta específica para el proyecto: /htdocs/alimentos-app/.
+
+Todos los archivos del proyecto (incluyendo index.php y config.php) fueron subidos a esta carpeta.
+
+COMANDOS SSH + GIT (Documentación Académica): Si el hosting hubiera tenido soporte SSH, el despliegue se habría realizado con los siguientes comandos:
+
+Acceso SSH y navegación a la carpeta de proyecto:
+
+ssh if0_40344220@ftpupload.net
+cd htdocs/alimentos-app
+Despliegue y obtención del código mediante GIT:
+
+Comando de Clonación (Despliegue inicial):
+
+git clone https://github.com/Csolara1/GRUPO4.1DAW25/tree/master
+
+Comando de Actualización (Despliegues posteriores):
+
+git pull origin main
